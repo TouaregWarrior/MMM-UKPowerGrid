@@ -1,2 +1,86 @@
 # MMM-UKPowerGrid
-A compact overview of Great Britain's electricity network for MagicMirror².
+
+A compact overview of Great Britain's electricity network for MagicMirror². No API key or additional npm dependencies required.
+![screenshot](MMM-UKPowerGrid.png)
+
+## Installation
+
+```bash
+cd ~/MagicMirror/modules
+git clone https://github.com/TouaregWarrior/MMM-UKPowerGrid.git
+```
+
+The clone command assumes the repository has been published at this address. Alternatively extract the release ZIP into `~/MagicMirror/modules/`.
+
+## Configuration
+
+Add to the `modules` array in `config/config.js`:
+
+```js
+{
+  module: "MMM-UKPowerGrid",
+  position: "top_right",
+  header: "UK Power Grid",
+  config: {}
+},
+```
+
+Full example:
+
+```js
+{
+  module: "MMM-UKPowerGrid",
+  position: "top_right",
+  header: "UK Power Grid",
+  config: {
+    updateInterval: 300000,
+    width: 300,
+    useColors: true,
+    showDemand: true,
+    showCarbon: true,
+    showSummary: true,
+    showMix: true,
+    showZero: false,
+    showUpdated: true,
+    showSource: false,
+    staleAfter: 3600000
+  }
+},
+```
+
+| Option | Default | Description |
+|---|---|---|
+| updateInterval | 300000 | Refresh interval in milliseconds; minimum 60000. |
+| width | 300 | Width in pixels, minimum 160. |
+| useColors | true | Colour generation bars and carbon levels. |
+| showDemand | true | National demand in GW. |
+| showCarbon | true | Carbon intensity and forecast/actual status. |
+| showSummary | true | Renewable and low-carbon shares. |
+| showMix | true | Fuel breakdown. |
+| showZero | false | Include zero-share fuels. |
+| showUpdated | true | Show last successful fetch time in header. Set a module header to enable the MagicMirror header. |
+| showSource | false | Show source footer. |
+| staleAfter | 3600000 | Reading age in milliseconds before marking delayed. |
+
+## Data sources and limitations
+
+- [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) (NESO and partners): national carbon intensity and generation mix, typically half-hourly. Actual intensity is preferred; forecast is explicitly labelled when actual is unavailable. Attribution: Carbon Intensity API, CC BY 4.0.
+- [Elexon Insights](https://bmrs.elexon.co.uk/api-documentation/endpoint): initial national demand outturn, in MW, converted to GW. Contains BMRS data © Elexon Limited copyright and database right. National demand excludes certain loads and embedded generation; it is not total household consumption.
+
+Coverage is Great Britain, not Northern Ireland. Renewable share sums wind, solar, hydro and biomass; low-carbon adds nuclear (operational classification, not lifecycle emissions). Imports and other fuels are not classified as low carbon. Feeds may have different timestamps. Refreshing does not guarantee a new reading. Asterisks mark delayed or cached data; last successful readings are retained in memory until restart. Missing values are not replaced with zero.
+
+## Updating
+
+```bash
+cd ~/MagicMirror/modules/MMM-UKPowerGrid
+git pull
+pm2 restart MagicMirror
+```
+
+Adjust the PM2 process name if needed.
+
+## Development
+
+Run `npm test` for offline parser tests. No dependencies are needed. See [CHANGELOG](CHANGELOG.md), [LICENSE](LICENSE) and [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Author: TouaregWarrior
