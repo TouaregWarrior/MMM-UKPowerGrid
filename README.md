@@ -1,6 +1,7 @@
 # MMM-UKPowerGrid
 
 A compact overview of Great Britain's electricity network for MagicMirror². No API key or additional npm dependencies required.
+
 ![screenshot](MMM-UKPowerGrid.png)
 
 ## Installation
