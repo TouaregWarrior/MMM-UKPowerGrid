@@ -85,3 +85,14 @@ Adjust the PM2 process name if needed.
 Run `npm test` for offline parser tests. No dependencies are needed. See [CHANGELOG](CHANGELOG.md), [LICENSE](LICENSE) and [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Author: TouaregWarrior
+
+## Support
+
+If you find this module useful, please consider buying me a coffee to support its continued development.
+
+All my MagicMirror modules are developed and maintained in my spare time.
+
+If you find this module useful and would like to support its development, you can buy me a coffee.
+
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
+
