@@ -1,14 +1,22 @@
 {
   "name": "mmm-ukpowergrid",
-  "version": "1.0.4",
-  "description": "Displays Great Britain electricity demand, generation mix and carbon intensity on MagicMirror².",
-    "repository": {
+  "version": "1.0.5",
+  "description": "Displays Great Britain electricity demand, generation mix and carbon intensity on MagicMirror\u00b2.",
+  "repository": {
     "type": "git",
     "url": "git+https://github.com/TouaregWarrior/MMM-UKPowerGrid.git"
   },
   "author": "TouaregWarrior",
-  "keywords": ["magicmirror", "energy", "electricity", "carbon-intensity", "uk"],
+  "keywords": [
+    "energy",
+    "electricity",
+    "carbon-intensity",
+    "uk"
+  ],
   "main": "MMM-UKPowerGrid.js",
   "license": "MIT",
-  "scripts": {"test": "node test.js"}
+  "scripts": {
+    "test": "node test.js"
+  },
+  "type": "commonjs"
 }

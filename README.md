@@ -1,8 +1,24 @@
 # MMM-UKPowerGrid
 
-A compact overview of Great Britain's electricity network for MagicMirror². No API key or additional npm dependencies required.
+A compact overview of Great Britain's electricity network for [MagicMirror²](https://magicmirror.builders/), by TouaregWarrior. No API key or additional npm dependencies required.
 
-![screenshot](MMM-UKPowerGrid.png)
+## Example
+
+![MMM-UKPowerGrid screenshot](MMM-UKPowerGrid.png)
+
+## Features
+
+- National electricity demand in GW.
+- Carbon intensity with actual or forecast status.
+- Renewable and low-carbon generation shares.
+- Colour-coded generation mix and configurable display options.
+- Cached readings and delayed-data indicators.
+
+## Requirements
+
+- A working MagicMirror² installation.
+- Node.js 20 or later (or the version required by your MagicMirror² installation, if higher).
+- Internet access to the public data feeds. No additional npm packages or API keys are required.
 
 ## Installation
 
@@ -11,7 +27,24 @@ cd ~/MagicMirror/modules
 git clone https://github.com/TouaregWarrior/MMM-UKPowerGrid.git
 ```
 
-The clone command assumes the repository has been published at this address. Alternatively extract the release ZIP into `~/MagicMirror/modules/`.
+Alternatively, extract the release ZIP into `~/MagicMirror/modules/` so that `MMM-UKPowerGrid.js` is directly inside the `MMM-UKPowerGrid` folder. Restart MagicMirror² after configuring the module.
+
+## Updating
+
+```bash
+cd ~/MagicMirror/modules/MMM-UKPowerGrid
+git pull
+```
+
+For ZIP installations, copy the updated files into the existing module folder. Preserve your MagicMirror² configuration and any existing Git metadata.
+
+Restart MagicMirror². If using PM2:
+
+```bash
+pm2 restart MagicMirror
+```
+
+Adjust the process name if needed.
 
 ## Configuration
 
@@ -49,6 +82,8 @@ Full example:
 },
 ```
 
+## Configuration Options
+
 | Option | Default | Description |
 |---|---|---|
 | updateInterval | 300000 | Refresh interval in milliseconds; minimum 60000. |
@@ -70,21 +105,13 @@ Full example:
 
 Coverage is Great Britain, not Northern Ireland. Renewable share sums wind, solar, hydro and biomass; low-carbon adds nuclear (operational classification, not lifecycle emissions). Imports and other fuels are not classified as low carbon. Feeds may have different timestamps. Refreshing does not guarantee a new reading. Asterisks mark delayed or cached data; last successful readings are retained in memory until restart. Missing values are not replaced with zero.
 
-## Updating
+## Notifications
 
-```bash
-cd ~/MagicMirror/modules/MMM-UKPowerGrid
-git pull
-pm2 restart MagicMirror
-```
-
-Adjust the PM2 process name if needed.
+No public module notifications are provided. The module uses internal socket notifications `GRID_FETCH` and `GRID_DATA`.
 
 ## Development
 
-Run `npm test` for offline parser tests. No dependencies are needed. See [CHANGELOG](CHANGELOG.md), [LICENSE](LICENSE) and [Code of Conduct](CODE_OF_CONDUCT.md).
-
-Author: TouaregWarrior
+Run `npm test` for offline parser and partial-feed failure tests. No dependencies are needed. See the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Support
 
@@ -96,3 +123,11 @@ If you find this module useful and would like to support its development, you ca
 
 [![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
 
+
+## License
+
+[MIT](LICENSE)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.

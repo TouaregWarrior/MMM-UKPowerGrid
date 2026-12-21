@@ -1,5 +1,5 @@
 'use strict';
-const https=require('https');
+const https = require('node:https');
 function request(url){return new Promise((resolve,reject)=>{const r=https.get(url,{headers:{Accept:'application/json','User-Agent':'MMM-UKPowerGrid/1.0'}},res=>{if(res.statusCode!==200){res.resume();reject(Error('HTTP '+res.statusCode));return;}let body='';res.setEncoding('utf8');res.on('data',s=>{body+=s;if(body.length>4000000)r.destroy(Error('Response too large'));});res.on('error',reject);res.on('end',()=>{try{resolve(JSON.parse(body));}catch(e){reject(e);}});});r.setTimeout(15000,()=>r.destroy(Error('Timeout')));r.on('error',reject);});}
 const number=x=>typeof x==='number'&&Number.isFinite(x);
 const validTime=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
