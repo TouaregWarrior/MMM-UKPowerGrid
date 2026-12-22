@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MMM-UKPowerGrid configuration",
+  "description": "Configuration options for MMM-UKPowerGrid in MagicMirror².",
+  "type": "object",
+  "properties": {
+    "updateInterval": {
+      "type": "integer",
+      "default": 300000,
+      "minimum": 60000,
+      "description": "Refresh interval in milliseconds (minimum 60000)."
+    },
+    "width": {
+      "type": "integer",
+      "default": 300,
+      "minimum": 160,
+      "description": "Module width in pixels."
+    },
+    "header": {
+      "type": "string",
+      "default": "UK Power Grid",
+      "description": "Custom title used by the module header. Set the outer MagicMirror module header to enable header rendering."
+    },
+    "useColors": {
+      "type": "boolean",
+      "default": true,
+      "description": "Colour generation bars and carbon intensity levels."
+    },
+    "showDemand": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show national electricity demand in GW."
+    },
+    "showCarbon": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show carbon intensity and forecast or actual status."
+    },
+    "showSummary": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show renewable and low-carbon generation shares."
+    },
+    "showMix": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show generation mix by fuel."
+    },
+    "showZero": {
+      "type": "boolean",
+      "default": false,
+      "description": "Include fuels with zero generation share."
+    },
+    "showUpdated": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the last fetch time in the header."
+    },
+    "showSource": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show the data source footer."
+    },
+    "staleAfter": {
+      "type": "integer",
+      "default": 3600000,
+      "minimum": 0,
+      "description": "Reading age in milliseconds before it is marked as delayed."
+    }
+  },
+  "additionalProperties": false
+}
